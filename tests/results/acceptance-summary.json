@@ -1,0 +1,68 @@
+{
+  "report_date": "2026-10-21",
+  "tested_date": "2026-10-20",
+  "backend": {
+    "total": 137,
+    "passed": 135,
+    "skipped": 2,
+    "failed": 0,
+    "skip_reason": "Requires MySQL InnoDB row locks"
+  },
+  "browser": {
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0,
+    "duration_seconds": 28.29,
+    "tests": [
+      {
+        "name": "login, all 26 module lists, reports and control centre render",
+        "passed": true
+      },
+      {
+        "name": "create, edit and search property through React forms",
+        "passed": true
+      },
+      {
+        "name": "forms expose usable fields and tenant-scoped options",
+        "passed": true
+      },
+      {
+        "name": "resident permissions, private exports, PDF and QR downloads",
+        "passed": true
+      },
+      {
+        "name": "platform and guard dashboards are role appropriate",
+        "passed": true
+      },
+      {
+        "name": "CSRF and external origin mutations are rejected",
+        "passed": true
+      },
+      {
+        "name": "mobile layout and localhost alias work",
+        "passed": true
+      },
+      {
+        "name": "invoice line items, payment and CSV/XLSX export",
+        "passed": true
+      },
+      {
+        "name": "visitor pass is created and guard records entry and exit",
+        "passed": true
+      },
+      {
+        "name": "resident complaint, facility booking and private document upload",
+        "passed": true
+      }
+    ]
+  },
+  "build": "passed",
+  "clean_install": "passed",
+  "clean_launcher": "passed",
+  "migration_drift": "none",
+  "production_execution": "not performed; Docker/MySQL unavailable",
+  "known_dependency_vulnerabilities": {
+    "npm": 0,
+    "python": 0
+  }
+}

@@ -1,0 +1,108 @@
+name: societyos
+x-backend: &backend
+  build:
+    context: ..
+    dockerfile: deploy/backend.Dockerfile
+  env_file: .env
+  environment:
+    DJANGO_SETTINGS_MODULE: config.settings.production
+    DB_ENGINE: mysql
+    DB_HOST: mysql
+    DB_NAME: societyos
+    DB_USER: societyos
+    MEDIA_ROOT: /app/database/private_media
+  volumes:
+    - private_media:/app/database/private_media
+  networks: [private, egress]
+  restart: unless-stopped
+  security_opt: [no-new-privileges:true]
+  stop_grace_period: 40s
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: societyos
+      MYSQL_USER: societyos
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Generate deploy/.env first}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Generate deploy/.env first}
+    volumes: [mysql_data:/var/lib/mysql]
+    networks: [private]
+    restart: unless-stopped
+    healthcheck:
+      test: [CMD-SHELL, 'mysqladmin ping -h 127.0.0.1 --silent']
+      interval: 10s
+      timeout: 5s
+      retries: 15
+  redis:
+    image: redis:8.2-alpine
+    command: [redis-server, --save, '', --appendonly, 'no', --maxmemory, 256mb, --maxmemory-policy, noeviction]
+    networks: [private]
+    restart: unless-stopped
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+  migrate:
+    <<: *backend
+    restart: 'no'
+    command: [python, manage.py, migrate, --noinput]
+    depends_on:
+      mysql: {condition: service_healthy}
+      redis: {condition: service_healthy}
+  backend:
+    <<: *backend
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health/',timeout=5)"]
+      interval: 20s
+      timeout: 6s
+      retries: 3
+  worker:
+    <<: *backend
+    command: [python, -m, apps.core.worker]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+  frontend:
+    build:
+      context: ..
+      dockerfile: deploy/frontend.Dockerfile
+    environment:
+      BACKEND_ORIGIN: http://backend:8000
+      PUBLIC_ORIGIN: https://${DOMAIN:?Generate deploy/.env first}
+      ALLOWED_ORIGINS: https://${DOMAIN}
+      PROXY_SECRET: ${PROXY_SECRET:?Generate deploy/.env first}
+      TRUST_EDGE_PROXY: '1'
+    networks: [private, edge]
+    restart: unless-stopped
+    security_opt: [no-new-privileges:true]
+    depends_on:
+      backend: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3000/api/health/').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 20s
+      timeout: 10s
+      retries: 3
+  nginx:
+    image: nginx:1.28-alpine
+    environment:
+      DOMAIN: ${DOMAIN:?Generate deploy/.env first}
+      NGINX_ENVSUBST_FILTER: DOMAIN
+    ports: ['80:80', '443:443']
+    volumes:
+      - ./nginx.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - ./tls:/etc/nginx/tls:ro
+      - ./proxy_params:/etc/nginx/proxy_params_societyos:ro
+    networks: [edge]
+    restart: unless-stopped
+    depends_on:
+      frontend: {condition: service_healthy}
+networks:
+  private:
+    internal: true
+  edge: {}
+  egress: {}
+volumes:
+  mysql_data: {}
+  private_media: {}

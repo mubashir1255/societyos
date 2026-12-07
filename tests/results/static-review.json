@@ -1,0 +1,79 @@
+{
+  "high": 0,
+  "medium": 0,
+  "low": 9,
+  "findings": [
+    {
+      "severity": "LOW",
+      "check": "B105",
+      "file": "scripts/configure_production.py",
+      "line": 36,
+      "message": "Possible hardcoded password: ''",
+      "review": "Empty SMTP placeholder; no credential supplied."
+    },
+    {
+      "severity": "LOW",
+      "check": "B404",
+      "file": "scripts/run_local.py",
+      "line": 4,
+      "message": "Consider possible security implications associated with the subprocess module.",
+      "review": "Local setup/launcher uses fixed argument arrays without shell evaluation."
+    },
+    {
+      "severity": "LOW",
+      "check": "B603",
+      "file": "scripts/run_local.py",
+      "line": 24,
+      "message": "subprocess call - check for execution of untrusted input.",
+      "review": "Local setup/launcher uses fixed argument arrays without shell evaluation."
+    },
+    {
+      "severity": "LOW",
+      "check": "B603",
+      "file": "scripts/run_local.py",
+      "line": 28,
+      "message": "subprocess call - check for execution of untrusted input.",
+      "review": "Local setup/launcher uses fixed argument arrays without shell evaluation."
+    },
+    {
+      "severity": "LOW",
+      "check": "B603",
+      "file": "scripts/run_local.py",
+      "line": 39,
+      "message": "subprocess call - check for execution of untrusted input.",
+      "review": "Local setup/launcher uses fixed argument arrays without shell evaluation."
+    },
+    {
+      "severity": "LOW",
+      "check": "B603",
+      "file": "scripts/run_local.py",
+      "line": 50,
+      "message": "subprocess call - check for execution of untrusted input.",
+      "review": "Local setup/launcher uses fixed argument arrays without shell evaluation."
+    },
+    {
+      "severity": "LOW",
+      "check": "B404",
+      "file": "scripts/setup.py",
+      "line": 3,
+      "message": "Consider possible security implications associated with the subprocess module.",
+      "review": "Local setup/launcher uses fixed argument arrays without shell evaluation."
+    },
+    {
+      "severity": "LOW",
+      "check": "B603",
+      "file": "scripts/setup.py",
+      "line": 11,
+      "message": "subprocess call - check for execution of untrusted input.",
+      "review": "Local setup/launcher uses fixed argument arrays without shell evaluation."
+    },
+    {
+      "severity": "LOW",
+      "check": "B603",
+      "file": "scripts/setup.py",
+      "line": 24,
+      "message": "subprocess call - check for execution of untrusted input.",
+      "review": "Local setup/launcher uses fixed argument arrays without shell evaluation."
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+A password reset was requested for your SocietyOS account.
+{{ public_origin }}/reset/{{ uid }}/{{ token }}/
+This link expires in one hour. Ignore this email if you did not request it.

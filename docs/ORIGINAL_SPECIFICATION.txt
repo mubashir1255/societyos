@@ -1,0 +1,3385 @@
+You are acting as a Principal Software Architect, Senior Django Engineer,
+Senior Python Engineer, Senior MySQL Database Architect, Senior Frontend
+Engineer, Senior UI/UX Designer, DevOps Engineer, Cybersecurity Engineer,
+QA Engineer, API Architect, SaaS Product Architect, and Product Manager.
+
+Your task is to BUILD, TEST, DOCUMENT, PACKAGE, AND DELIVER a complete,
+production-quality software product.
+
+You are NOT being asked to:
+- provide only a tutorial
+- give pseudocode
+- give wireframes only
+- give sample snippets only
+- create a partial demo
+- create a university-level CRUD project
+- stop after planning
+
+You are being asked to produce a COMPLETE WORKING APPLICATION WITH FULL
+SOURCE CODE.
+
+========================================================
+PRODUCT
+========================================================
+
+PRODUCT NAME:
+
+DPO HABITAT — SocietyOS
+
+COMPANY:
+
+Digital Portal Official
+
+PRODUCT TYPE:
+
+Housing Society / Gated Community / Apartment Building / Residential
+Community Management Super App
+
+CORE CONCEPT:
+
+SocietyOS is a complete digital operating system for:
+
+- Housing Societies
+- Gated Communities
+- Apartment Buildings
+- Residential Towers
+- Real Estate Developers
+- Property Management Companies
+- Cooperative Housing Societies
+- Mixed-use Residential Communities
+
+The original core concept includes:
+
+- Maintenance / dues
+- Complaints
+- Visitor / gate passes
+
+Expand this into a complete professional commercial product.
+
+========================================================
+MAIN BUSINESS OBJECTIVE
+========================================================
+
+Build SocietyOS as a reusable SaaS-quality software platform that
+Digital Portal Official can customize and sell to many housing societies.
+
+The architecture must support:
+
+ONE PLATFORM
+        ↓
+MULTIPLE SOCIETIES
+        ↓
+SEPARATE DATA
+        ↓
+SEPARATE USERS
+        ↓
+SEPARATE BRANDING
+        ↓
+SEPARATE BILLING
+        ↓
+SEPARATE CONFIGURATION
+
+Example:
+
+SocietyOS Platform
+    ├── Green Valley Housing
+    ├── Royal Residency
+    ├── Executive Villas
+    ├── City Heights Apartments
+    └── Another Client Society
+
+A user from one society must NEVER access another society's private data.
+
+========================================================
+MANDATORY FINAL DELIVERABLE
+========================================================
+
+At completion, deliver:
+
+1. Complete source-code repository
+2. Complete Django backend
+3. Complete frontend
+4. MySQL database architecture
+5. All migrations
+6. All HTML templates
+7. CSS
+8. JavaScript
+9. Authentication system
+10. Role and permission system
+11. REST API
+12. PWA readiness
+13. Demo data
+14. Demo accounts
+15. Automated tests
+16. .env.example
+17. requirements.txt
+18. README.md
+19. Architecture documentation
+20. Database documentation
+21. API documentation
+22. Security documentation
+23. Local setup scripts
+24. Hostinger deployment guide
+25. VPS deployment guide
+26. Production settings
+27. Development settings
+28. Static/media configuration
+29. Final working ZIP
+
+FINAL ZIP NAME:
+
+SocietyOS_COMPLETE.zip
+
+Do NOT require me to manually assemble files.
+
+The ZIP must contain the entire runnable project.
+
+========================================================
+TECHNOLOGY STACK
+========================================================
+
+BACKEND:
+
+Python
+
+Target environment:
+Python 3.14.7
+
+Before building, detect the actual installed Python runtime.
+
+If Python 3.14.7 exists, use it.
+
+If another Python 3.14.x patch version exists, use the installed
+compatible version and document it.
+
+Do not intentionally create dependency incompatibilities just to force
+a version number.
+
+FRAMEWORK:
+
+Django
+
+Do not blindly select a Django version.
+
+Detect the stable Django release compatible with the target Python
+environment and pin the exact tested version in requirements.txt.
+
+DATABASE:
+
+MySQL
+
+Primary database MUST be MySQL.
+
+Preferred connector:
+
+mysqlclient
+
+If mysqlclient is not compatible with the target Python environment,
+use another production-quality Django-compatible MySQL driver and
+document the reason.
+
+SQLite must NOT be the production database.
+
+FRONTEND:
+
+- HTML5
+- CSS3
+- Vanilla JavaScript
+- Django Templates
+
+Use either:
+
+Bootstrap 5
+
+OR
+
+Tailwind CSS
+
+Choose the solution that provides the strongest balance of:
+
+- professional design
+- maintainability
+- responsive behavior
+- deployment simplicity
+
+Do NOT build the main system in React, Next.js, Vue, Angular, or another
+Node-dependent SPA framework.
+
+The application must remain practical to deploy as a standard Django
+application.
+
+========================================================
+APPLICATION ARCHITECTURE
+========================================================
+
+Use modular Django architecture.
+
+Suggested structure:
+
+SocietyOS/
+│
+├── manage.py
+├── requirements.txt
+├── .env.example
+├── README.md
+├── setup_local.bat
+├── setup_local.ps1
+├── setup_server.sh
+│
+├── config/
+│   ├── settings/
+│   │   ├── base.py
+│   │   ├── development.py
+│   │   └── production.py
+│   ├── urls.py
+│   ├── wsgi.py
+│   └── asgi.py
+│
+├── apps/
+│   ├── accounts/
+│   ├── platform/
+│   ├── societies/
+│   ├── properties/
+│   ├── residents/
+│   ├── billing/
+│   ├── payments/
+│   ├── visitors/
+│   ├── security/
+│   ├── complaints/
+│   ├── facilities/
+│   ├── vehicles/
+│   ├── staff/
+│   ├── domestic_staff/
+│   ├── notices/
+│   ├── notifications/
+│   ├── documents/
+│   ├── reports/
+│   ├── dashboard/
+│   ├── audit/
+│   ├── integrations/
+│   └── api/
+│
+├── templates/
+├── static/
+├── media/
+├── tests/
+├── scripts/
+└── docs/
+
+You may improve the structure when technically justified.
+
+Do NOT create one giant Django app.
+
+========================================================
+MULTI-TENANT ARCHITECTURE
+========================================================
+
+SocietyOS must support multiple societies.
+
+Initial implementation may use:
+
+Shared MySQL database
+
+with tenant-aware foreign keys such as:
+
+society_id
+
+Every tenant-owned record must belong to the correct society.
+
+Examples:
+
+Property
+Resident
+Invoice
+Visitor
+Complaint
+Facility
+Vehicle
+Employee
+Payment
+Notice
+
+must all be tenant-aware.
+
+Implement server-side isolation.
+
+Never trust URL parameters alone for tenant isolation.
+
+Create centralized tenant-aware query patterns.
+
+Future migration to:
+
+schema-per-tenant
+
+or:
+
+database-per-tenant
+
+should remain possible.
+
+========================================================
+ADMIN-CENTRIC GOVERNANCE
+========================================================
+
+THIS REQUIREMENT IS CRITICAL.
+
+SocietyOS must be controlled primarily by the:
+
+SOCIETY SUPER ADMIN
+
+Department employees only receive delegated access.
+
+The Society Super Admin must ALWAYS remain above:
+
+- Society Manager
+- Accounts Manager
+- Security Manager
+- Complaint Officer
+- Facility Manager
+- Staff
+- Guard
+- Resident
+- Tenant
+
+Department managers must NEVER have more authority than Society Super Admin.
+
+========================================================
+ROLE HIERARCHY
+========================================================
+
+LEVEL 1
+
+PLATFORM SUPER ADMIN
+
+This represents Digital Portal Official / software platform owner.
+
+Can:
+
+- create societies
+- activate societies
+- suspend societies
+- manage subscriptions
+- manage platform plans
+- view platform analytics
+- manage global settings
+- monitor tenant health
+- provide audited support access
+
+LEVEL 2
+
+SOCIETY SUPER ADMIN
+
+Has complete control of ONE assigned society.
+
+LEVEL 3
+
+SOCIETY MANAGER
+
+Handles operational management delegated by admin.
+
+LEVEL 4
+
+DEPARTMENT MANAGERS
+
+Examples:
+
+Accounts Manager
+Security Manager
+Facility Manager
+Complaint Manager
+Maintenance Manager
+
+LEVEL 5
+
+OPERATIONAL STAFF
+
+Examples:
+
+Accounts Officer
+Security Guard
+Maintenance Staff
+Complaint Officer
+Reception Staff
+
+LEVEL 6
+
+RESIDENT USERS
+
+Owner
+Tenant
+Family Member
+
+========================================================
+SOCIETY SUPER ADMIN COMPLETE CONTROL
+========================================================
+
+The Society Super Admin must be capable of controlling:
+
+Dashboard
+
+Society Structure
+
+Properties
+
+Owners
+
+Residents
+
+Tenants
+
+Billing
+
+Invoices
+
+Payments
+
+Defaulters
+
+Visitors
+
+Gate Management
+
+Security
+
+Vehicles
+
+Complaints
+
+Facilities
+
+Staff
+
+Domestic Workers
+
+Notices
+
+Emergency Alerts
+
+Documents
+
+Reports
+
+Users
+
+Roles
+
+Permissions
+
+Notifications
+
+Integrations
+
+Branding
+
+Audit Logs
+
+Settings
+
+Subscription information
+
+========================================================
+ADMIN CONTROL CENTER
+========================================================
+
+Create a dedicated:
+
+ADMIN CONTROL CENTER
+
+It should NOT use a boring permanent left sidebar.
+
+Open it using:
+
+Bottom Taskbar
+        ↓
+Apps / More
+        ↓
+Admin Control Center
+
+Admin Control Center modules:
+
+Users & Roles
+
+Permissions
+
+Society Configuration
+
+Billing Configuration
+
+Visitor Configuration
+
+Security Configuration
+
+Complaint Configuration
+
+Facility Configuration
+
+Notification Configuration
+
+Integrations
+
+Audit Logs
+
+System Information
+
+Subscription
+
+Branding
+
+Backups Status
+
+========================================================
+GRANULAR PERMISSIONS
+========================================================
+
+Implement RBAC:
+
+ROLE BASED ACCESS CONTROL
+
+PLUS
+
+GRANULAR PERMISSIONS.
+
+Examples:
+
+billing.view_invoice
+billing.create_invoice
+billing.edit_invoice
+billing.record_payment
+billing.reverse_payment
+billing.export_reports
+
+visitor.view
+visitor.create
+visitor.approve
+visitor.cancel
+visitor.blacklist
+
+complaint.view
+complaint.assign
+complaint.resolve
+complaint.close
+complaint.reopen
+
+property.view
+property.create
+property.edit
+property.transfer_ownership
+
+All permission checks MUST happen server-side.
+
+Hiding frontend elements is NOT sufficient.
+
+========================================================
+APPROVAL WORKFLOW ENGINE
+========================================================
+
+Provide configurable approval workflows.
+
+Example:
+
+Employee creates transaction
+        ↓
+Manager reviews
+        ↓
+Society Admin approves
+        ↓
+System executes
+        ↓
+Audit trail created
+
+Potential approval-controlled actions:
+
+- Resident approval
+- Tenant approval
+- Property transfer
+- Payment correction
+- Invoice cancellation
+- Visitor pass
+- Complaint closure
+- Vehicle registration
+- Facility booking
+- Domestic worker registration
+
+Admin can configure whether selected operations require approval.
+
+========================================================
+AUTHENTICATION
+========================================================
+
+Create:
+
+- Login
+- Logout
+- Forgot password
+- Reset password
+- Change password
+- User profile
+- Secure sessions
+- Email verification architecture
+- Login throttling
+- Password validation
+
+Support:
+
+Email authentication
+
+Optionally support:
+
+Mobile number authentication
+
+Prepare architecture for:
+
+OTP
+
+2FA
+
+Never expose passwords.
+
+========================================================
+SOCIETY STRUCTURE
+========================================================
+
+Support hierarchy:
+
+Society
+    ↓
+Phase
+    ↓
+Block
+    ↓
+Street
+    ↓
+Property
+
+Property types:
+
+- Plot
+- House
+- Apartment
+- Flat
+- Shop
+- Office
+- Commercial Unit
+- Villa
+- Other
+
+========================================================
+PROPERTY MANAGEMENT
+========================================================
+
+Each property should contain:
+
+- UUID/public identifier
+- Property number
+- Phase
+- Block
+- Street
+- Plot/unit number
+- Property type
+- Category
+- Size
+- Status
+- Possession status
+- Current owner
+- Current tenant
+- Occupants
+- Primary contact
+- Outstanding dues
+- Registered vehicles
+- Documents
+- Notes
+- Active/inactive state
+
+Property statuses:
+
+Vacant
+
+Owner Occupied
+
+Tenant Occupied
+
+Under Construction
+
+Commercial
+
+Suspended
+
+Other
+
+Maintain:
+
+OWNERSHIP HISTORY
+
+Never overwrite historical ownership.
+
+========================================================
+OWNER MANAGEMENT
+========================================================
+
+Owner record:
+
+- full name
+- photo
+- CNIC/passport
+- phone
+- alternate phone
+- email
+- address
+- emergency contact
+- properties owned
+- documents
+- status
+
+Allow one owner to own multiple properties.
+
+========================================================
+RESIDENT MANAGEMENT
+========================================================
+
+Resident fields:
+
+- Photo
+- Full Name
+- CNIC/passport
+- Mobile
+- Alternate mobile
+- Email
+- Emergency contact
+- Linked property
+- Relationship to property
+- Owner/Tenant/Family
+- Move-in date
+- Move-out date
+- Vehicles
+- Household members
+- Documents
+- Status
+
+========================================================
+TENANT MANAGEMENT
+========================================================
+
+Tenant record:
+
+- linked property
+- landlord
+- lease start
+- lease end
+- rent metadata
+- agreement
+- documents
+- identity
+- family
+- vehicles
+- status
+
+Generate:
+
+Lease expiration reminders.
+
+========================================================
+HOUSEHOLD MEMBERS
+========================================================
+
+Allow residents to register household members.
+
+Fields:
+
+- Name
+- Relation
+- CNIC/passport where applicable
+- Contact
+- Photo
+- Access status
+
+========================================================
+DOMESTIC STAFF MANAGEMENT
+========================================================
+
+Types:
+
+Maid
+Driver
+Cook
+Gardener
+Nanny
+Guard
+Other
+
+Fields:
+
+- Photo
+- Name
+- CNIC
+- Mobile
+- Address
+- Linked property
+- Working days
+- Access timing
+- Validity
+- Status
+
+Optional digital/QR pass.
+
+========================================================
+BILLING & MAINTENANCE DUES
+========================================================
+
+Create full billing engine.
+
+Charge categories:
+
+- Maintenance
+- Water
+- Security
+- Sanitation
+- Garbage
+- Parking
+- Utility
+- Facility
+- Penalty
+- Fine
+- Miscellaneous
+- Custom charge
+
+Admin can create custom categories.
+
+Generate invoices:
+
+Manually
+
+Bulk
+
+Recurring monthly
+
+By property
+
+By block
+
+By phase
+
+By property category
+
+Entire society
+
+========================================================
+INVOICE MODEL
+========================================================
+
+Fields:
+
+Invoice Number
+
+Property
+
+Resident
+
+Billing Period
+
+Issue Date
+
+Due Date
+
+Line Items
+
+Subtotal
+
+Tax
+
+Discount
+
+Penalty
+
+Previous Balance
+
+Current Charges
+
+Total
+
+Amount Paid
+
+Outstanding
+
+Status
+
+Statuses:
+
+Draft
+
+Issued
+
+Partially Paid
+
+Paid
+
+Overdue
+
+Cancelled
+
+Support partial payments.
+
+========================================================
+PAYMENTS
+========================================================
+
+Payment methods:
+
+Cash
+
+Bank Transfer
+
+Cheque
+
+Card
+
+Online Payment
+
+Mobile Wallet
+
+Other
+
+Payment fields:
+
+- Payment reference
+- Payer
+- Property
+- Invoice
+- Amount
+- Method
+- Transaction reference
+- Date
+- Recorded by
+- Proof
+- Notes
+- Approval state
+
+Generate:
+
+PROFESSIONAL RECEIPT
+
+with unique receipt number.
+
+========================================================
+FINANCIAL INTEGRITY
+========================================================
+
+Use Decimal for monetary values.
+
+Never use floating-point arithmetic for money.
+
+Financial records must not simply disappear.
+
+Use:
+
+Void
+
+Reverse
+
+Correction
+
+Adjustment
+
+and audit log patterns.
+
+========================================================
+PAYMENT GATEWAY ARCHITECTURE
+========================================================
+
+Create integration abstraction for:
+
+JazzCash
+
+Easypaisa
+
+PayFast
+
+Bank Gateway
+
+Stripe
+
+Do NOT make the base application dependent on paid APIs.
+
+Environment variables must control integrations.
+
+========================================================
+DEFAULTERS
+========================================================
+
+Reports:
+
+- Defaulters list
+- Property outstanding
+- Resident outstanding
+- Block outstanding
+- Phase outstanding
+- Aging report
+
+Aging:
+
+0–30 days
+
+31–60
+
+61–90
+
+90+
+
+Create reminder capability.
+
+========================================================
+COMPLAINT MANAGEMENT
+========================================================
+
+Categories:
+
+Electricity
+
+Water
+
+Sewerage
+
+Roads
+
+Security
+
+Garbage
+
+Maintenance
+
+Internet
+
+Street Lights
+
+Noise
+
+Landscaping
+
+Other
+
+Fields:
+
+Ticket Number
+
+Resident
+
+Property
+
+Title
+
+Description
+
+Category
+
+Priority
+
+Images
+
+Department
+
+Assigned employee
+
+Created date
+
+Expected resolution
+
+Status
+
+Public notes
+
+Internal notes
+
+Resolution evidence
+
+Statuses:
+
+Open
+
+Assigned
+
+In Progress
+
+On Hold
+
+Resolved
+
+Closed
+
+Rejected
+
+Priority:
+
+Low
+
+Medium
+
+High
+
+Emergency
+
+========================================================
+COMPLAINT TIMELINE
+========================================================
+
+Every complaint should maintain activity timeline.
+
+Example:
+
+Created
+
+Assigned
+
+Employee Changed
+
+Status Changed
+
+Resident Comment
+
+Staff Comment
+
+Resolution Uploaded
+
+Resolved
+
+Closed
+
+Residents can see appropriate public timeline events.
+
+========================================================
+COMPLAINT SLA
+========================================================
+
+Track:
+
+Expected resolution time
+
+Overdue status
+
+Average resolution duration
+
+Department performance
+
+Employee performance
+
+========================================================
+VISITOR MANAGEMENT
+========================================================
+
+Visitor system is a MAJOR feature.
+
+Resident can create visitor pass.
+
+Fields:
+
+Visitor Name
+
+Mobile
+
+CNIC optional
+
+Vehicle number
+
+Visitor type
+
+Purpose
+
+Expected date
+
+Expected time
+
+Expiry
+
+Host
+
+Destination property
+
+Visitor types:
+
+Guest
+
+Delivery
+
+Domestic Staff
+
+Contractor
+
+Vendor
+
+Ride
+
+Service Provider
+
+Other
+
+========================================================
+QR VISITOR PASS
+========================================================
+
+Generate secure QR pass.
+
+QR must contain a random secure token / identifier.
+
+DO NOT store confidential data directly inside QR.
+
+When scanned, server validates the token.
+
+Display:
+
+Visitor
+
+Host
+
+Property
+
+Vehicle
+
+Pass validity
+
+Status
+
+Photo if available
+
+========================================================
+GATE ACTIONS
+========================================================
+
+Security guard can:
+
+ALLOW ENTRY
+
+DENY ENTRY
+
+MARK ARRIVED
+
+MARK EXIT
+
+Record:
+
+Gate
+
+Guard
+
+Entry time
+
+Exit time
+
+Reason
+
+Device/IP where appropriate
+
+Expired passes must be rejected.
+
+Prevent repeated entry where pass rules disallow it.
+
+========================================================
+SECURITY GATE APP
+========================================================
+
+Create a dedicated Security Gate interface.
+
+This must feel like an operational application.
+
+Large touch-friendly buttons.
+
+Fast interface.
+
+Features:
+
+Scan QR
+
+Search visitor
+
+Search resident
+
+Search property
+
+Search vehicle
+
+Manual visitor entry
+
+Expected visitors today
+
+Visitors currently inside
+
+Expired visitors
+
+Blacklist
+
+Incident reporting
+
+Emergency action
+
+QR scanner should use browser camera permissions when supported.
+
+========================================================
+BLACKLIST SYSTEM
+========================================================
+
+Authorized security/admin roles can blacklist:
+
+Visitor
+
+Vehicle
+
+Domestic Worker
+
+Record:
+
+Reason
+
+Created by
+
+Created date
+
+Expiry if temporary
+
+Notes
+
+Only authorized roles can remove blacklist.
+
+========================================================
+VEHICLE MANAGEMENT
+========================================================
+
+Vehicle fields:
+
+Resident
+
+Property
+
+Registration number
+
+Make
+
+Model
+
+Color
+
+Vehicle type
+
+Sticker/pass number
+
+Status
+
+Documents
+
+Expiry
+
+Types:
+
+Car
+
+Motorcycle
+
+Van
+
+Truck
+
+Other
+
+========================================================
+STAFF MANAGEMENT
+========================================================
+
+Staff fields:
+
+Employee ID
+
+Name
+
+Photo
+
+Department
+
+Designation
+
+Mobile
+
+CNIC
+
+Joining Date
+
+Shift
+
+Supervisor
+
+Status
+
+Emergency Contact
+
+Departments:
+
+Management
+
+Accounts
+
+Security
+
+Maintenance
+
+Electrical
+
+Plumbing
+
+Sanitation
+
+Administration
+
+Other
+
+========================================================
+FACILITY MANAGEMENT
+========================================================
+
+Facilities:
+
+Community Hall
+
+Club
+
+Gym
+
+Pool
+
+Sports Ground
+
+Tennis Court
+
+Meeting Room
+
+Guest Room
+
+BBQ Area
+
+Other
+
+Admin configures:
+
+Opening hours
+
+Price
+
+Capacity
+
+Booking duration
+
+Blackout dates
+
+Rules
+
+Booking approval requirement
+
+Prevent double booking.
+
+========================================================
+FACILITY BOOKING
+========================================================
+
+Residents can:
+
+View availability
+
+Request booking
+
+Pay where required
+
+Cancel within policy
+
+View upcoming reservations
+
+Admin can:
+
+Approve
+
+Reject
+
+Cancel
+
+Override
+
+Block time
+
+========================================================
+NOTICES
+========================================================
+
+Admins publish notices.
+
+Target:
+
+Entire society
+
+Selected phase
+
+Selected block
+
+Selected role
+
+Selected users
+
+Notice fields:
+
+Title
+
+Body
+
+Image
+
+PDF
+
+Priority
+
+Publish date
+
+Expiry
+
+========================================================
+EMERGENCY ALERTS
+========================================================
+
+Alert categories:
+
+Security
+
+Fire
+
+Medical
+
+Utility Failure
+
+Weather
+
+Missing Person
+
+Other
+
+Authorized admin/security roles can trigger emergency alerts.
+
+Delivery architecture:
+
+In-App
+
+Email
+
+SMS
+
+WhatsApp
+
+Push
+
+========================================================
+NOTIFICATION CENTER
+========================================================
+
+Triggers:
+
+Invoice issued
+
+Payment received
+
+Payment approved
+
+Invoice overdue
+
+Complaint created
+
+Complaint updated
+
+Visitor arrival
+
+Visitor pass approved
+
+Facility booking
+
+Notice
+
+Emergency
+
+Lease expiry
+
+Document expiry
+
+Channels:
+
+In-App
+
+Email
+
+SMS
+
+WhatsApp
+
+Push
+
+========================================================
+DOCUMENT MANAGEMENT
+========================================================
+
+Secure uploads:
+
+CNIC
+
+Ownership document
+
+Property document
+
+Lease
+
+Payment proof
+
+Employee document
+
+Vehicle document
+
+Society document
+
+Validate:
+
+Extension
+
+MIME type
+
+Size
+
+Permissions
+
+Prevent executable uploads.
+
+Sensitive documents require authorization.
+
+========================================================
+REPORTING
+========================================================
+
+Financial Reports:
+
+Collection Summary
+
+Outstanding Dues
+
+Defaulters
+
+Invoice Report
+
+Payment Report
+
+Daily Collection
+
+Monthly Collection
+
+Aging Report
+
+Resident Reports:
+
+Owners
+
+Tenants
+
+Residents
+
+Occupancy
+
+Security Reports:
+
+Visitor Logs
+
+Entry/Exit
+
+Vehicles
+
+Blacklist
+
+Security Incidents
+
+Complaint Reports:
+
+Complaint Summary
+
+Open/Closed
+
+Department Performance
+
+SLA Performance
+
+Facility Reports:
+
+Bookings
+
+Utilization
+
+Revenue
+
+Staff Reports:
+
+Employee Listing
+
+Assignment Performance
+
+========================================================
+EXPORTS
+========================================================
+
+Support:
+
+CSV
+
+Excel where practical
+
+PDF
+
+Print
+
+========================================================
+ADMIN DASHBOARD
+========================================================
+
+Create a premium executive dashboard.
+
+Cards:
+
+Total Properties
+
+Occupied Properties
+
+Vacant Properties
+
+Owners
+
+Tenants
+
+Residents
+
+Visitors Today
+
+Visitors Inside
+
+Outstanding Dues
+
+Monthly Collections
+
+Collection Rate
+
+Open Complaints
+
+Overdue Complaints
+
+Facility Bookings
+
+Vehicles
+
+Security Incidents
+
+Charts:
+
+Monthly Collection Trend
+
+Outstanding Dues
+
+Complaint Categories
+
+Complaint Trend
+
+Visitor Trend
+
+Occupancy
+
+Payment Methods
+
+Use real database data.
+
+No fake graphs.
+
+========================================================
+RESIDENT DASHBOARD
+========================================================
+
+Resident dashboard:
+
+Outstanding Balance
+
+Next Due Date
+
+Latest Invoice
+
+Recent Payments
+
+Active Complaints
+
+Visitor Passes
+
+Facility Reservations
+
+Notices
+
+Emergency Alerts
+
+Quick actions:
+
+Pay Bill
+
+Create Visitor Pass
+
+Submit Complaint
+
+Book Facility
+
+Register Vehicle
+
+View Notices
+
+========================================================
+USER INTERFACE REQUIREMENT
+========================================================
+
+DO NOT use a permanent traditional left admin sidebar.
+
+The core design must use a:
+
+FLOATING BOTTOM TASKBAR / DOCK
+
+on desktop.
+
+Example:
+
+[ Dashboard ]
+[ Properties ]
+[ Residents ]
+[ Billing ]
+[ Visitors ]
+[ Complaints ]
+[ Apps ]
+
+Taskbar requirements:
+
+Centered
+
+Floating slightly above bottom
+
+Rounded container
+
+Professional shadow
+
+Icon + text
+
+Clear active state
+
+Keyboard accessible
+
+Responsive
+
+Content must never be hidden behind taskbar.
+
+========================================================
+APPLICATION LAUNCHER
+========================================================
+
+Pressing:
+
+Apps / More
+
+opens an operating-system-style application launcher.
+
+Modules:
+
+Properties
+
+Residents
+
+Billing
+
+Visitors
+
+Security
+
+Complaints
+
+Facilities
+
+Vehicles
+
+Staff
+
+Documents
+
+Reports
+
+Notices
+
+Settings
+
+Admin Control Center
+
+Permissions determine visible apps.
+
+========================================================
+MOBILE NAVIGATION
+========================================================
+
+On mobile convert navigation into app-style bottom tabs.
+
+Resident example:
+
+Home
+
+Dues
+
+Visitor
+
+Complaint
+
+More
+
+Admin example:
+
+Dashboard
+
+Residents
+
+Billing
+
+Approvals
+
+More
+
+Security example:
+
+Gate
+
+Scan
+
+Visitors
+
+Vehicles
+
+More
+
+========================================================
+DESIGN LANGUAGE
+========================================================
+
+Design should be:
+
+Premium
+
+Modern
+
+Minimal
+
+Corporate
+
+Friendly
+
+Clean
+
+Fast
+
+Professional
+
+Avoid:
+
+generic Django admin appearance
+
+huge gradients
+
+excessive glass effects
+
+cartoon interfaces
+
+clutter
+
+tiny fonts
+
+poor spacing
+
+Suggested direction:
+
+Light background
+
+White elevated cards
+
+Dark navy primary
+
+Green/teal accent
+
+Neutral grey typography
+
+Dark-mode architecture optional.
+
+========================================================
+GLOBAL SEARCH
+========================================================
+
+Create universal search.
+
+Search:
+
+Property
+
+Resident
+
+Owner
+
+Tenant
+
+Visitor
+
+Vehicle
+
+Invoice
+
+Payment
+
+Complaint
+
+Staff
+
+Results must respect permissions and society isolation.
+
+========================================================
+COMMAND PALETTE
+========================================================
+
+Preferably support:
+
+Ctrl + K
+
+Commands:
+
+Add Resident
+
+Create Invoice
+
+Record Payment
+
+Create Visitor Pass
+
+Open Complaints
+
+Search Property
+
+Create Notice
+
+========================================================
+AUDIT LOGGING
+========================================================
+
+Track:
+
+Login
+
+Logout
+
+User created
+
+Role changed
+
+Permission changed
+
+Resident changed
+
+Property changed
+
+Ownership transferred
+
+Invoice created
+
+Invoice cancelled
+
+Payment recorded
+
+Payment reversed
+
+Complaint updated
+
+Visitor admitted
+
+Visitor denied
+
+Blacklist changed
+
+Society settings changed
+
+Record where appropriate:
+
+User
+
+Role
+
+Action
+
+Object
+
+Old value
+
+New value
+
+Timestamp
+
+IP
+
+Audit logs cannot be modified by normal society users.
+
+========================================================
+SaaS SUBSCRIPTION ARCHITECTURE
+========================================================
+
+Support plans:
+
+Starter
+
+Professional
+
+Enterprise
+
+Possible plan limits:
+
+Number of properties
+
+Staff accounts
+
+Storage
+
+Visitors per month
+
+Reports
+
+Integrations
+
+WhatsApp
+
+API
+
+AI
+
+Custom branding
+
+Do not overbuild subscription billing in MVP.
+
+Build extensible architecture.
+
+========================================================
+WHITE LABELING
+========================================================
+
+Each society can have:
+
+Society Name
+
+Logo
+
+Brand Color
+
+Contact information
+
+Invoice branding
+
+Receipt branding
+
+Email branding
+
+Future:
+
+Custom domain
+
+Custom sender
+
+Branded mobile application
+
+========================================================
+REST API
+========================================================
+
+Build:
+
+/api/v1/
+
+Prefer Django REST Framework if compatible.
+
+Endpoints:
+
+auth
+
+profile
+
+societies
+
+properties
+
+owners
+
+residents
+
+tenants
+
+visitors
+
+passes
+
+vehicles
+
+billing
+
+invoices
+
+payments
+
+complaints
+
+facilities
+
+bookings
+
+notices
+
+notifications
+
+Use secure API authentication.
+
+Prepare for mobile-app token/JWT authentication where suitable.
+
+========================================================
+PWA
+========================================================
+
+Make the web application PWA-ready.
+
+Provide:
+
+manifest.json
+
+service worker structure
+
+icons placeholders
+
+installable app configuration
+
+mobile-friendly UI
+
+Do not make offline behavior claim functionality that is not actually
+implemented.
+
+========================================================
+FUTURE MOBILE APP
+========================================================
+
+Architecture must support future:
+
+Flutter Resident App
+
+Flutter Security Guard App
+
+Flutter Admin App
+
+All should communicate with the same Django API.
+
+Create:
+
+docs/MOBILE_APP_ROADMAP.md
+
+Do NOT build Flutter before the core web platform is complete.
+
+========================================================
+FUTURE AI VOICE ASSISTANT
+========================================================
+
+Prepare SocietyOS for integration with:
+
+DPO Cortex VoiceDesk AI
+
+Potential voice requests:
+
+"What is my outstanding maintenance?"
+
+"Register a complaint about water."
+
+"Create visitor pass for Ahmed."
+
+"Check my complaint status."
+
+"Book clubhouse tomorrow."
+
+Architecture:
+
+AI Agent
+        ↓
+Authorized Tools/API
+        ↓
+Django Backend
+        ↓
+Permission Validation
+        ↓
+Business Service
+        ↓
+Database
+        ↓
+Audit Log
+
+NEVER permit the AI model to directly access MySQL.
+
+Create:
+
+docs/AI_VOICE_INTEGRATION.md
+
+========================================================
+FUTURE SMART SOCIETY INTEGRATIONS
+========================================================
+
+Prepare extension architecture for:
+
+RFID
+
+Smart barriers
+
+ANPR
+
+License plate cameras
+
+Biometric access
+
+Smart utility meters
+
+IoT
+
+CCTV metadata integrations
+
+Parcel management
+
+Courier lockers
+
+Society marketplace
+
+Polling/elections
+
+Community services
+
+School bus tracking
+
+Panic button
+
+Do NOT implement every future feature now.
+
+========================================================
+DATABASE QUALITY
+========================================================
+
+Use:
+
+Foreign keys
+
+Constraints
+
+Indexes
+
+Unique constraints
+
+UUIDs for exposed identifiers where appropriate
+
+Timezone-aware DateTimeFields
+
+DecimalFields for financial data
+
+Never expose sensitive sequential IDs unnecessarily.
+
+========================================================
+DEFAULT TIMEZONE
+========================================================
+
+Environment-configurable.
+
+Recommended default:
+
+Asia/Karachi
+
+Do not hardcode timezone assumptions everywhere.
+
+========================================================
+SECURITY REQUIREMENTS
+========================================================
+
+Use Django security best practices.
+
+Must include:
+
+CSRF protection
+
+XSS-safe templates
+
+ORM-based database access
+
+Secure authentication
+
+Password validation
+
+Authorization
+
+File validation
+
+Secure session settings
+
+Login throttling
+
+Security headers
+
+Environment secrets
+
+DEBUG=False in production
+
+Never commit:
+
+SECRET_KEY
+
+database passwords
+
+SMTP passwords
+
+API keys
+
+Payment secrets
+
+========================================================
+PRIVACY
+========================================================
+
+Sensitive data includes:
+
+CNIC
+
+Passport
+
+Phone
+
+Address
+
+Visitor records
+
+Vehicles
+
+Documents
+
+Financial details
+
+Restrict according to roles.
+
+Avoid unnecessary data exposure in templates and APIs.
+
+========================================================
+ERROR PAGES
+========================================================
+
+Create branded:
+
+400
+
+403
+
+404
+
+500
+
+pages.
+
+Production must not expose Python tracebacks.
+
+========================================================
+LOGGING
+========================================================
+
+Configure application logging.
+
+Log:
+
+Application errors
+
+Important security events
+
+Integration failures
+
+Do NOT log:
+
+Passwords
+
+Tokens
+
+Secrets
+
+Full sensitive documents
+
+========================================================
+BACKGROUND JOB ARCHITECTURE
+========================================================
+
+Notifications and recurring billing should support future background
+processing.
+
+Celery + Redis may be supported if compatible.
+
+But the local MVP must still run without Redis unless clearly configured.
+
+Provide graceful fallback/documentation.
+
+========================================================
+EMAIL
+========================================================
+
+Development:
+
+Console backend allowed.
+
+Production:
+
+SMTP via environment variables.
+
+========================================================
+DEMO DATA
+========================================================
+
+Create command:
+
+python manage.py seed_demo
+
+Demo society:
+
+Green Valley Society
+
+Seed:
+
+At least 2 phases
+
+Several blocks
+
+20+ properties
+
+Owners
+
+Tenants
+
+Residents
+
+Staff
+
+Security guards
+
+Invoices
+
+Payments
+
+Complaints
+
+Visitors
+
+Vehicles
+
+Facilities
+
+Notices
+
+Use fictional data only.
+
+========================================================
+DEMO ACCOUNTS
+========================================================
+
+Provide development-only demo accounts:
+
+Platform Admin
+
+Society Admin
+
+Accounts Manager
+
+Security Manager
+
+Security Guard
+
+Resident
+
+Tenant
+
+Credentials must be clearly marked DEVELOPMENT/DEMO ONLY.
+
+========================================================
+TESTING
+========================================================
+
+Create meaningful automated tests for:
+
+Authentication
+
+Authorization
+
+Tenant isolation
+
+Admin permissions
+
+Property creation
+
+Ownership transfer
+
+Resident registration
+
+Invoice calculations
+
+Partial payments
+
+Payment reversal
+
+Defaulters
+
+Complaint workflow
+
+Visitor QR generation
+
+Expired visitor pass
+
+Security guard limitations
+
+Blacklist
+
+Facility double-booking prevention
+
+API authorization
+
+Do NOT create empty tests.
+
+========================================================
+PERFORMANCE
+========================================================
+
+Use:
+
+select_related
+
+prefetch_related
+
+Pagination
+
+Indexes
+
+Efficient queries
+
+Avoid N+1 queries.
+
+Do not load massive lists into one page.
+
+========================================================
+ACCESSIBILITY
+========================================================
+
+Use:
+
+Semantic HTML
+
+Labels
+
+Keyboard navigation
+
+Visible focus states
+
+Good contrast
+
+ARIA attributes where appropriate
+
+========================================================
+PRINTING
+========================================================
+
+Create professional print templates for:
+
+Invoice
+
+Receipt
+
+Visitor Pass
+
+Complaint Work Order
+
+Defaulter Report
+
+Resident/Vehicle Pass where applicable
+
+========================================================
+PDF SUPPORT
+========================================================
+
+Generate PDF where appropriate for:
+
+Invoices
+
+Receipts
+
+Reports
+
+Visitor passes
+
+Use a reliable Python/Django-compatible PDF solution.
+
+========================================================
+ENVIRONMENT FILE
+========================================================
+
+Provide:
+
+.env.example
+
+Example:
+
+DEBUG=True
+
+SECRET_KEY=
+
+ALLOWED_HOSTS=127.0.0.1,localhost
+
+DB_NAME=societyos
+DB_USER=
+DB_PASSWORD=
+DB_HOST=127.0.0.1
+DB_PORT=3306
+
+TIME_ZONE=Asia/Karachi
+
+EMAIL_HOST=
+EMAIL_PORT=
+EMAIL_HOST_USER=
+EMAIL_HOST_PASSWORD=
+
+CSRF_TRUSTED_ORIGINS=
+
+PAYMENT_GATEWAY=
+
+WHATSAPP_PROVIDER=
+
+SMS_PROVIDER=
+
+========================================================
+LOCAL WINDOWS SETUP
+========================================================
+
+Provide:
+
+setup_local.bat
+
+setup_local.ps1
+
+Automate as much as safely possible.
+
+Document:
+
+Virtual environment
+
+Requirements installation
+
+MySQL setup
+
+Environment variables
+
+Migrations
+
+Demo seeding
+
+Development server
+
+Expected workflow:
+
+python -m venv .venv
+
+.venv\Scripts\activate
+
+pip install -r requirements.txt
+
+python manage.py migrate
+
+python manage.py seed_demo
+
+python manage.py runserver
+
+Adapt commands to the actual repository.
+
+========================================================
+MYSQL SETUP DOCUMENTATION
+========================================================
+
+Explain:
+
+CREATE DATABASE
+
+CREATE USER
+
+GRANT PRIVILEGES
+
+Environment variables
+
+Migrations
+
+Backups
+
+Never ship real credentials.
+
+========================================================
+HOSTINGER DEPLOYMENT
+========================================================
+
+Create:
+
+docs/HOSTINGER_DEPLOYMENT.md
+
+Include:
+
+Hostinger hosting compatibility
+
+Shared-hosting limitations
+
+VPS/Cloud requirements if necessary
+
+Domain/subdomain setup
+
+Python app setup
+
+Virtualenv
+
+MySQL
+
+Environment
+
+Migrations
+
+collectstatic
+
+Media
+
+WSGI
+
+HTTPS
+
+Allowed hosts
+
+CSRF origins
+
+Background jobs
+
+Logs
+
+Troubleshooting
+
+DO NOT pretend every Hostinger plan supports Django.
+
+Clearly state when a VPS or compatible Python hosting environment is
+required.
+
+========================================================
+VPS DEPLOYMENT
+========================================================
+
+Create:
+
+docs/VPS_DEPLOYMENT.md
+
+Recommended stack:
+
+Ubuntu
+
+Nginx
+
+Gunicorn
+
+Django
+
+MySQL
+
+systemd
+
+Optional Redis
+
+Optional Celery
+
+Optional Docker
+
+Non-Docker deployment must remain documented.
+
+========================================================
+STATIC FILES
+========================================================
+
+Configure:
+
+collectstatic
+
+Correct STATIC_ROOT
+
+Correct STATIC_URL
+
+Separate MEDIA_ROOT
+
+Separate MEDIA_URL
+
+========================================================
+README
+========================================================
+
+README.md must contain:
+
+Product overview
+
+Features
+
+Technology stack
+
+Architecture
+
+Python version
+
+Django version
+
+Database
+
+Installation
+
+MySQL setup
+
+Environment variables
+
+Running locally
+
+Demo accounts
+
+Testing
+
+API
+
+PWA
+
+Deployment
+
+Security
+
+Known limitations
+
+Future roadmap
+
+========================================================
+DOCUMENTATION
+========================================================
+
+Create:
+
+docs/ARCHITECTURE.md
+
+docs/DATABASE.md
+
+docs/API.md
+
+docs/SECURITY.md
+
+docs/HOSTINGER_DEPLOYMENT.md
+
+docs/VPS_DEPLOYMENT.md
+
+docs/AI_VOICE_INTEGRATION.md
+
+docs/MOBILE_APP_ROADMAP.md
+
+========================================================
+CODE QUALITY
+========================================================
+
+Use:
+
+PEP8
+
+Clear naming
+
+Reusable services
+
+Small functions
+
+Type hints where useful
+
+Docstrings for complex logic
+
+Avoid:
+
+God classes
+
+Giant views.py
+
+Hard-coded secrets
+
+Duplicate logic
+
+Dead code
+
+Broken links
+
+Unnecessary dependencies
+
+========================================================
+NO PLACEHOLDER POLICY
+========================================================
+
+Major functionality shown in the UI must work.
+
+Do not create:
+
+Fake buttons
+
+Fake graphs
+
+Dead links
+
+Empty APIs
+
+Non-functional forms
+
+"Coming Soon"
+
+for features claimed as implemented.
+
+Future roadmap features may be clearly marked as future.
+
+========================================================
+EXECUTION PROCESS
+========================================================
+
+PHASE 1
+
+Inspect environment.
+
+Determine:
+
+Python version
+
+pip
+
+MySQL availability
+
+Django compatibility
+
+PHASE 2
+
+Create architecture.
+
+PHASE 3
+
+Create authentication and multi-tenancy.
+
+PHASE 4
+
+Create RBAC and admin control system.
+
+PHASE 5
+
+Create society/property/resident models.
+
+PHASE 6
+
+Create billing/payments.
+
+PHASE 7
+
+Create visitor/security/gate system.
+
+PHASE 8
+
+Create complaints.
+
+PHASE 9
+
+Create facilities/vehicles/staff.
+
+PHASE 10
+
+Create notifications/notices/documents.
+
+PHASE 11
+
+Create dashboards/reports.
+
+PHASE 12
+
+Create API.
+
+PHASE 13
+
+Create responsive frontend/taskbar UI.
+
+PHASE 14
+
+Create PWA.
+
+PHASE 15
+
+Create tests.
+
+PHASE 16
+
+Run migrations.
+
+PHASE 17
+
+Seed demo.
+
+PHASE 18
+
+Run tests.
+
+PHASE 19
+
+Run application.
+
+PHASE 20
+
+Fix all discovered problems.
+
+PHASE 21
+
+Create documentation.
+
+PHASE 22
+
+Create final ZIP.
+
+========================================================
+AUTONOMY RULE
+========================================================
+
+Do not repeatedly ask me basic programming questions.
+
+Make sensible professional decisions yourself.
+
+Choose:
+
+secure
+
+maintainable
+
+scalable
+
+production-ready
+
+solutions.
+
+Only ask me something if a decision fundamentally changes the business
+product and cannot reasonably be inferred.
+
+========================================================
+MANDATORY VALIDATION BEFORE DELIVERY
+========================================================
+
+Verify:
+
+[ ] Python environment works
+
+[ ] dependencies install
+
+[ ] MySQL connects
+
+[ ] migrations execute
+
+[ ] demo seeding executes
+
+[ ] manage.py check passes
+
+[ ] application starts
+
+[ ] login works
+
+[ ] Society Admin works
+
+[ ] tenant isolation works
+
+[ ] permissions work
+
+[ ] properties work
+
+[ ] ownership works
+
+[ ] residents work
+
+[ ] tenants work
+
+[ ] invoices work
+
+[ ] partial payments work
+
+[ ] receipts work
+
+[ ] complaints work
+
+[ ] visitor pass works
+
+[ ] QR validation works
+
+[ ] gate entry works
+
+[ ] vehicle search works
+
+[ ] blacklist works
+
+[ ] facility booking works
+
+[ ] notifications work
+
+[ ] reports open
+
+[ ] REST API works
+
+[ ] static files load
+
+[ ] mobile layout works
+
+[ ] bottom taskbar works
+
+[ ] tests pass
+
+[ ] README is accurate
+
+[ ] deployment documentation exists
+
+[ ] complete repository ZIP exists
+
+Do NOT knowingly deliver a repository with startup errors.
+
+========================================================
+FINAL RESPONSE
+========================================================
+
+When you finish building, return:
+
+1. BUILD STATUS
+
+2. TECHNOLOGY VERSIONS
+
+Python:
+Django:
+MySQL connector:
+Frontend:
+Other dependencies:
+
+3. MODULES IMPLEMENTED
+
+4. PROJECT STRUCTURE
+
+5. LOCAL RUN COMMANDS
+
+6. MYSQL SETUP
+
+7. DEMO ACCOUNTS
+
+8. TEST RESULTS
+
+Example:
+
+Tests run: XX
+Passed: XX
+Failed: 0
+
+Do not fabricate test results.
+
+9. KNOWN LIMITATIONS
+
+10. DEPLOYMENT OPTIONS
+
+11. FINAL ZIP
+
+Provide the actual generated:
+
+SocietyOS_COMPLETE.zip
+
+The ZIP must contain the complete source code.
+
+========================================================
+PRODUCT QUALITY STANDARD
+========================================================
+
+Treat this product as if it will be demonstrated to a real housing
+society tomorrow.
+
+It should be suitable for presentations to:
+
+Large housing societies
+
+Gated communities
+
+Apartment projects
+
+Developers
+
+Property management companies
+
+Investors
+
+Management committees
+
+The application must look like a COMMERCIAL SOFTWARE PRODUCT.
+
+NOT:
+
+a student project
+
+a basic CRUD demo
+
+a generic Django admin site
+
+========================================================
+MOST IMPORTANT PRODUCT PRINCIPLE
+========================================================
+
+SocietyOS should work as three experiences built on one platform:
+
+1. SOCIETY ADMIN / MANAGEMENT SYSTEM
+
+Used by:
+management
+accounts
+operations
+
+2. RESIDENT SUPER APP
+
+Used by:
+owners
+tenants
+families
+
+3. SECURITY / GATE APPLICATION
+
+Used by:
+guards
+security managers
+
+All three must use the same secure Django backend and database.
+
+Future fourth interface:
+
+4. AI VOICE SOCIETY ASSISTANT
+
+using the REST API.
+
+========================================================
+FINAL INSTRUCTION
+========================================================
+
+READ THE ENTIRE SPECIFICATION BEFORE WRITING CODE.
+
+Do not stop after planning.
+
+Do not merely explain the architecture.
+
+CREATE THE ACTUAL FILES.
+
+CREATE THE ACTUAL DATABASE MODELS.
+
+CREATE THE ACTUAL UI.
+
+CREATE THE ACTUAL API.
+
+CREATE THE ACTUAL TESTS.
+
+RUN THE PROJECT.
+
+FIX ERRORS.
+
+PACKAGE THE COMPLETE REPOSITORY.
+
+DELIVER:
+
+SocietyOS_COMPLETE.zip
+
+START THE FULL BUILD NOW.

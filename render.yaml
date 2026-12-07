@@ -1,0 +1,74 @@
+# Render Blueprint: New → Blueprint → pick this repository.
+# Values marked `sync: false` are asked for in the dashboard and never stored here.
+services:
+  - type: web
+    name: societyos
+    runtime: docker
+    plan: free
+    dockerfilePath: ./deploy/render/Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health/
+    autoDeploy: true
+    envVars:
+      - key: APP_SECRET_SEED
+        generateValue: true
+      - key: TIME_ZONE
+        value: Asia/Karachi
+      # MySQL (Aiven free plan): host, port, user, password, database name, CA certificate
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_NAME
+        value: defaultdb
+      - key: DB_CA_CERT
+        sync: false
+      # Redis (Upstash free plan): the rediss:// URL
+      - key: REDIS_URL
+        sync: false
+      # Uploaded files (Supabase Storage, S3 protocol)
+      - key: S3_BUCKET
+        value: media
+      - key: S3_ENDPOINT_URL
+        sync: false
+      - key: S3_REGION
+        sync: false
+      - key: S3_ACCESS_KEY_ID
+        sync: false
+      - key: S3_SECRET_ACCESS_KEY
+        sync: false
+      # First accounts (created once at startup; delete the passwords after first login)
+      - key: BOOTSTRAP_PLATFORM_EMAIL
+        sync: false
+      - key: BOOTSTRAP_PLATFORM_PASSWORD
+        sync: false
+      - key: BOOTSTRAP_SOCIETY_NAME
+        sync: false
+      - key: BOOTSTRAP_ADMIN_EMAIL
+        sync: false
+      - key: BOOTSTRAP_ADMIN_PASSWORD
+        sync: false
+      # Visitor IP for rate limiting; verified after first deploy (see DEPLOY_RENDER.md)
+      - key: TRUST_EDGE_PROXY
+        value: "1"
+      - key: CLIENT_IP_HEADER
+        value: x-forwarded-for
+      - key: CLIENT_IP_HOPS
+        value: "1"
+      - key: LOG_CLIENT_IP_HEADERS
+        value: "1"
+      # Email (optional): fill in to enable password-reset mail
+      - key: EMAIL_HOST
+        sync: false
+      - key: EMAIL_HOST_USER
+        sync: false
+      - key: EMAIL_HOST_PASSWORD
+        sync: false
+      - key: DEFAULT_FROM_EMAIL
+        sync: false
+      - key: EMAIL_NOTIFICATIONS
+        value: "0"

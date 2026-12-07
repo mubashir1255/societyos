@@ -1,0 +1,14 @@
+**/.venv
+**/node_modules
+**/.next
+**/__pycache__
+**/*.pyc
+**/.env
+**/.env.local
+backend/staticfiles
+database
+deploy/.env
+deploy/tls
+docs
+tests
+.git

@@ -1,0 +1,28 @@
+name: societyos-validation
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: local-test-only-change-for-any-other-use
+      MYSQL_DATABASE: societyos_test
+    tmpfs: [/var/lib/mysql]
+    healthcheck:
+      test: [CMD, mysqladmin, ping, -h, 127.0.0.1, --silent]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  test:
+    build:
+      context: ..
+      dockerfile: deploy/backend.Dockerfile
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.test_mysql
+      SECRET_KEY: test-only-key-this-is-never-used-in-production-01-Lp7Q9bW3wK
+      DB_ENGINE: mysql
+      DB_NAME: societyos_test
+      DB_USER: root
+      DB_PASSWORD: local-test-only-change-for-any-other-use
+      DB_HOST: mysql
+    depends_on:
+      mysql: {condition: service_healthy}
+    command: [python, manage.py, test, tests, --noinput]
