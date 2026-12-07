@@ -22,8 +22,11 @@ STORAGES = {
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 
 REQUIRE_PROXY = True
-if DATABASES["default"]["ENGINE"] != "django.db.backends.mysql":
-    raise RuntimeError("Production requires DB_ENGINE=mysql.")
+if DATABASES["default"]["ENGINE"] not in (
+    "django.db.backends.mysql",
+    "django.db.backends.postgresql",
+):
+    raise RuntimeError("Production requires DB_ENGINE=mysql or postgresql.")
 if not os.getenv("REDIS_URL"):
     raise RuntimeError("Production requires REDIS_URL for shared throttling.")
 if not PUBLIC_ORIGIN.startswith("https://"):

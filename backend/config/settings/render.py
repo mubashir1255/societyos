@@ -12,15 +12,24 @@ from .production import *  # noqa: F401,F403
 # Keep Gunicorn's 4 threads + the worker within the free plan's connection limits.
 DATABASES["default"]["CONN_MAX_AGE"] = 30
 
-# Managed MySQL (Aiven) is reached over the internet: always encrypt, and verify
+# The managed database is reached over the internet: always encrypt, and verify
 # the server certificate when its CA is supplied (DB_CA_CERT, written by the
-# entrypoint to DB_SSL_CA).
+# entrypoint to DB_SSL_CA). DB_SSL=disable is for local tests only.
 _ca = os.getenv("DB_SSL_CA", "")
-if _ca and os.path.exists(_ca):
-    DATABASES["default"]["OPTIONS"]["ssl"] = {"ca": _ca}
-    DATABASES["default"]["OPTIONS"]["ssl_mode"] = "VERIFY_CA"
+_ca = _ca if _ca and os.path.exists(_ca) else ""
+_opts = DATABASES["default"]["OPTIONS"]
+if DATABASES["default"]["ENGINE"].endswith("postgresql"):
+    # Supabase (free): PostgreSQL through its IPv4 session pooler.
+    if os.getenv("DB_SSL") == "disable":
+        _opts["sslmode"] = "disable"
+    elif _ca:
+        _opts.update(sslmode="verify-full", sslrootcert=_ca)
+    else:
+        _opts["sslmode"] = "require"
+elif _ca:
+    _opts.update(ssl={"ca": _ca}, ssl_mode="VERIFY_CA")
 else:
-    DATABASES["default"]["OPTIONS"]["ssl_mode"] = "REQUIRED"
+    _opts["ssl_mode"] = "REQUIRED"
 
 # The container disk is wiped on every restart and deploy, so uploaded files go
 # to a private S3-compatible bucket (Supabase Storage). Downloads still pass

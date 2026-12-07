@@ -14,19 +14,19 @@ services:
         generateValue: true
       - key: TIME_ZONE
         value: Asia/Karachi
-      # MySQL (Aiven free plan): host, port, user, password, database name, CA certificate
+      # Database (Supabase free PostgreSQL, Connect → Session pooler)
+      - key: DB_ENGINE
+        value: postgresql
       - key: DB_HOST
         sync: false
       - key: DB_PORT
-        sync: false
+        value: "5432"
       - key: DB_USER
         sync: false
       - key: DB_PASSWORD
         sync: false
       - key: DB_NAME
-        value: defaultdb
-      - key: DB_CA_CERT
-        sync: false
+        value: postgres
       # Redis (Upstash free plan): the rediss:// URL
       - key: REDIS_URL
         sync: false

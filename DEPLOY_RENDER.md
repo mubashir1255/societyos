@@ -7,7 +7,7 @@ free managed services, so restarts and redeploys lose nothing:
 | Need | Service | Variables |
 | --- | --- | --- |
 | Web app | Render (free web service) | set by `render.yaml` |
-| MySQL 8 | Aiven (Free plan) | `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`, `DB_CA_CERT` |
+| PostgreSQL | Supabase (free) | `DB_HOST`, `DB_USER`, `DB_PASSWORD` (port 5432, database `postgres`) |
 | Redis | Upstash (free) | `REDIS_URL` (the `rediss://…` URL) |
 | Uploaded files | Supabase Storage, private bucket `media` | `S3_ENDPOINT_URL`, `S3_REGION`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` |
 
@@ -15,10 +15,8 @@ Never commit any of these values. Enter them only in Render's dashboard.
 
 ## 1. Create the services
 
-- **Aiven:** Create service → MySQL → *Customize plan* → **Free**. Check that it costs $0/month,
-  not "after trial". From *Connection information*, copy host, port, user, password and
-  database name (usually `defaultdb`). Download the **CA certificate** and paste its full text
-  (`-----BEGIN CERTIFICATE-----` … `END CERTIFICATE-----`) into `DB_CA_CERT`.
+- **Supabase database:** project → **Connect** → **Session pooler** (IPv4). Copy host
+  (`aws-0-<region>.pooler.supabase.com`), user (`postgres.<project-ref>`) and your database password.
 - **Upstash:** Create Database → Redis → free plan → copy the `rediss://default:…@…:6379` URL.
 - **Supabase:** New project → Storage → New bucket `media` (**private**). Then go to Project Settings →
   Storage → S3 Connection: copy *Endpoint* and *Region*, and create an access key pair.
@@ -66,4 +64,6 @@ hours.
 - Password-reset email needs SMTP: set `EMAIL_HOST`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`,
   `DEFAULT_FROM_EMAIL` (e.g. Brevo or a Gmail app password). Set `EMAIL_NOTIFICATIONS=1` to also
   send notification emails.
-- Back up the Aiven database regularly. Free plans have limited backups.
+- Supabase free projects have no downloadable backups. Export the database regularly
+  (Database → Backups, or `pg_dump`). Inactive free projects are paused after a week; the app's
+  worker queries the database every 15 seconds, which keeps it active while Render is awake.

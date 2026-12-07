@@ -8,7 +8,7 @@ HOST="${RENDER_EXTERNAL_HOSTNAME:-localhost}"
 export PUBLIC_ORIGIN="${PUBLIC_ORIGIN:-https://$HOST}"
 export ALLOWED_HOSTS="${ALLOWED_HOSTS:-127.0.0.1,localhost,$HOST}"
 export ALLOWED_ORIGINS="${ALLOWED_ORIGINS:-$PUBLIC_ORIGIN}"
-export DB_ENGINE=mysql
+export DB_ENGINE="${DB_ENGINE:-postgresql}"
 
 # Derive long secrets from one generated seed unless they were set explicitly.
 : "${APP_SECRET_SEED:?Set APP_SECRET_SEED (render.yaml generates it)}"

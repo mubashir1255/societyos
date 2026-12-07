@@ -177,6 +177,20 @@ if os.getenv("DB_ENGINE", "sqlite") == "sqlite":
             "OPTIONS": {"timeout": 20},
         }
     }
+elif os.getenv("DB_ENGINE") == "postgresql":
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.postgresql",
+            "NAME": os.getenv("DB_NAME", "postgres"),
+            "USER": os.getenv("DB_USER", "postgres"),
+            "PASSWORD": os.getenv("DB_PASSWORD", ""),
+            "HOST": os.getenv("DB_HOST", "127.0.0.1"),
+            "PORT": os.getenv("DB_PORT", "5432"),
+            "OPTIONS": {"connect_timeout": 10},
+            "CONN_MAX_AGE": 60,
+            "CONN_HEALTH_CHECKS": True,
+        }
+    }
 if os.getenv("REDIS_URL"):
     CACHES = {
         "default": {
