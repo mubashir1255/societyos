@@ -9,7 +9,7 @@ free managed services, so restarts and redeploys lose nothing:
 | Web app | Render (free web service) | set by `render.yaml` |
 | PostgreSQL | Supabase (free) | `DB_HOST`, `DB_USER`, `DB_PASSWORD` (port 5432, database `postgres`) |
 | Redis | Upstash (free) | `REDIS_URL` (the `rediss://…` URL) |
-| Uploaded files | Supabase Storage, private bucket `media` | `S3_ENDPOINT_URL`, `S3_REGION`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` |
+| Uploaded files | Supabase Storage, private bucket `societyos-media` | `S3_ENDPOINT_URL`, `S3_REGION`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` |
 
 Never commit any of these values. Enter them only in Render's dashboard.
 
@@ -17,10 +17,19 @@ Never commit any of these values. Enter them only in Render's dashboard.
 
 Create everything in **Singapore** (same region as the Render service in `render.yaml`).
 
-- **Supabase database:** project → **Connect** → **Session pooler** (IPv4). Copy host
-  (`aws-0-<region>.pooler.supabase.com`), user (`postgres.<project-ref>`) and your database password.
+- **Supabase database:** this can be an existing project shared with another app. In **SQL Editor**, run
+  the following with your own strong password. It gives SocietyOS its own login and schema, with no access to other tables:
+
+  ```sql
+  create role societyos_app with login password 'YOUR-STRONG-PASSWORD';
+  create schema societyos authorization societyos_app;
+  alter role societyos_app set search_path = societyos;
+  ```
+
+  Then go to **Connect** → **Session pooler** and copy the host. `DB_USER` is `societyos_app.<project-ref>` (the project
+  ref is the part after `postgres.` in the pooler user), and `DB_PASSWORD` is the password above.
 - **Upstash:** Create Database → Redis → free plan → copy the `rediss://default:…@…:6379` URL.
-- **Supabase:** New project → Storage → New bucket `media` (**private**). Then go to Project Settings →
+- **Supabase:** New project → Storage → New bucket `societyos-media` (**private**). Then go to Project Settings →
   Storage → S3 Connection: copy *Endpoint* and *Region*, and create an access key pair.
 
 ## 2. Deploy

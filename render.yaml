@@ -33,7 +33,7 @@ services:
         sync: false
       # Uploaded files (Supabase Storage, S3 protocol)
       - key: S3_BUCKET
-        value: media
+        value: societyos-media
       - key: S3_ENDPOINT_URL
         sync: false
       - key: S3_REGION
