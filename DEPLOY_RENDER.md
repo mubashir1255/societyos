@@ -15,6 +15,8 @@ Never commit any of these values. Enter them only in Render's dashboard.
 
 ## 1. Create the services
 
+Create everything in **Singapore** (same region as the Render service in `render.yaml`).
+
 - **Supabase database:** project → **Connect** → **Session pooler** (IPv4). Copy host
   (`aws-0-<region>.pooler.supabase.com`), user (`postgres.<project-ref>`) and your database password.
 - **Upstash:** Create Database → Redis → free plan → copy the `rediss://default:…@…:6379` URL.

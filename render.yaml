@@ -5,6 +5,7 @@ services:
     name: societyos
     runtime: docker
     plan: free
+    region: singapore  # keep app, Supabase and Upstash in the same region
     dockerfilePath: ./deploy/render/Dockerfile
     dockerContext: .
     healthCheckPath: /api/health/
