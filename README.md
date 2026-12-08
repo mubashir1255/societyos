@@ -2,7 +2,7 @@
 
 A multi-tenant society management application with a Next.js/React/TypeScript frontend and the existing Django domain services, permissions and database migrations.
 
-**Deploy free on Render:** see [`DEPLOY_RENDER.md`](DEPLOY_RENDER.md).
+**Deploy free:** [`DEPLOY_PYTHONANYWHERE.md`](DEPLOY_PYTHONANYWHERE.md) (no card) or [`DEPLOY_RENDER.md`](DEPLOY_RENDER.md).
 
 ## Start locally
 

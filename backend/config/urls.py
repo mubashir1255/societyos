@@ -84,3 +84,14 @@ handler400 = http.bad_request
 handler403 = http.forbidden
 handler404 = http.not_found
 handler500 = http.server_error
+
+# Hosts without Node.js (PythonAnywhere): Django serves the exported frontend
+# for every non-API path. See apps/core/static_site.py.
+from django.conf import settings as _settings
+
+if getattr(_settings, "SPA_ROOT", None):
+    from django.urls import re_path
+
+    from apps.core import static_site
+
+    urlpatterns.append(re_path(r"^(?!api/)(?P<path>.*)$", static_site.spa))
